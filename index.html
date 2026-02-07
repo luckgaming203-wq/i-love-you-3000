@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="first.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <!DOCTYPE html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To My Love 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .container {
+      max-width: 700px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+    h1 {
+      font-size: 3.5rem;
+      margin: 20px 0;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+    }
+    p {
+      font-size: 1.4rem;
+      line-height: 1.6;
+      margin: 20px 0;
+    }
+    .buttons {
+      margin: 40px 0;
+      position: relative;
+    }
+    button {
+      font-size: 1.5rem;
+      padding: 15px 50px;
+      margin: 15px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    #yesBtn {
+      background: #ff4757;
+      color: white;
+    }
+    #yesBtn:hover {
+      background: #ff6b81;
+      transform: scale(1.1);
+    }
+    #noBtn {
+      background: #57606f;
+      color: white;
+      position: absolute;
+      transition: all 0.4s;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      color: #ff4757;
+      pointer-events: none;
+      animation: float 6s infinite linear;
+      opacity: 0;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+    .hidden {
+      display: none !important;
+    }
+    #message {
+      font-size: 2.2rem;
+      margin-top: 40px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="main">
+    <h1>Heyy My love 💌💕💌</h1>
+    <p>I've been thinking about this for a while..<br>
+    </p>Heyyyyy Shraddha, your effortless grace captivates me<br>
+   </p>your laughter illuminates my days, and your kindness gently disarms my heart.<br>
+   </p>You've become my favorite thought, my quiet joy. I'm profoundly, irrevocably enamored with you<br>
+   </p>Will you make me the luckiest guy and be my girlfriend? No pressure—just my heart, hoping for yours. 💕<br>
+    <div class="buttons">
+      <button id="yesBtn">Yes! 💖</button>
+      <button id="noBtn">No 😔</button>
+    </div>
+
+    <p style="font-size: 1.2rem; opacity: 0.9;">(scroll down a bit if buttons are hiding hehe)</p>
+  </div>
+
+  <div class="container hidden" id="success">
+    <h1>YAYYYYY!!! 🥹💘</h1>
+    <p id="message">You said YES!!! I'm the luckiest guy alive 😭❤️<br>
+    I love you so much Shraddha 💖💖!<br>
+    Can't wait to spend every moment with you 💞<br>
+    I love you 3000 💌💖💞 </p>
+    <p style="font-size: 4rem; margin: 30px 0;">❤️❤️❤️</p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const main = document.getElementById('main');
+    const success = document.getElementById('success');
+
+    // Make "No" run away when hovered
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 200);
+      const y = Math.random() * (window.innerHeight - 200);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.position = 'fixed';
+    });
+
+    // Yes = celebration!
+    yesBtn.addEventListener('click', () => {
+      main.classList.add('hidden');
+      success.classList.remove('hidden');
+      createHearts(30);
+    });
+
+    // Floating hearts
+    function createHearts(count) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 3 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }
+    }
+
+    // Start with some hearts
+    createHearts(15);
+  </script>
+
+</body>
+</html>
+</body>
+<script src="first.js"></script>
+</html>
